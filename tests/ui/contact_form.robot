@@ -33,6 +33,7 @@ Invalid Field Is Refused
     phone too short    0123456789    ${SUBJECT}       ${MESSAGE}                           Phone must be between 11 and 21 characters
     subject too short  ${PHONE}      Room             ${MESSAGE}                           Subject must be between 5 and 100 characters
     message too short  ${PHONE}      ${SUBJECT}       Only nineteen chars                  Message must be between 20 and 2000 characters
+    phone too long     0123456789012345678901    ${SUBJECT}    ${MESSAGE}    Phone must be between 11 and 21 characters
 
 *** Keywords ***
 Contact Form Should Refuse
