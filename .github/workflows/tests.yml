@@ -1,0 +1,37 @@
+name: Robot tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: API suite (fast feedback)
+        run: robot --outputdir results/api --include api --exclude ui tests
+      - name: UI suites (headless Chrome)
+        if: always()
+        run: robot --outputdir results/ui --include ui tests
+      - name: Merge reports
+        if: always()
+        run: rebot --outputdir results --name "Robot tests" --output output.xml results/api/output.xml results/ui/output.xml
+      - name: Upload report and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-report
+          path: |
+            results/report.html
+            results/log.html
+            results/**/*.png

@@ -1,0 +1,8 @@
+.venv/
+results/
+__pycache__/
+*.pyc
+log.html
+report.html
+output.xml
+selenium-screenshot-*.png
