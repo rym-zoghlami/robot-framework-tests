@@ -17,7 +17,7 @@ Keyword-driven tests for **Shady Meadows B&B** ([automationintesting.online](htt
 | `ui/reservation_price.robot` | **cross-layer**: for each room type, the price on screen = the API price, and *nights × price + cleaning + service = total* | A wrong total costs money and trust |
 | `api/api.robot` | rooms have valid data · login returns a token cookie / 403 without one · a valid message → 201 · an invalid one → 400 with **every** field error | Contract and validation rules |
 
-**Last run: 11 tests (17 scenarios with the data-driven ones), 11 passing.**
+**Last run: 11 tests (18 scenarios with the data-driven ones), 11 passing.**
 
 ## Good practices shown
 - **Page objects in Robot.** One `.resource` file per page (`HomePage`, `AdminPage`, `ReservationPage`); the tests contain no locators.
